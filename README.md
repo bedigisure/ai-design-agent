@@ -2,7 +2,7 @@
 
 An AI-powered design agent that helps users brainstorm, iterate, and generate visual design concepts through a conversational interface.
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/bedigisure/ai-design-agent)
 
 Artisan AI is a sophisticated web application that acts as a personal AI design collaborator. It provides an intuitive, chat-based interface where users can describe their design needs—from logos and color palettes to UI mockups and illustrations. The AI agent, powered by Cloudflare's serverless infrastructure, engages in a creative dialogue, asks clarifying questions, and generates visual ideas in real-time. The core experience is centered around a seamless, interactive conversation that feels like collaborating with a human designer.
 
@@ -89,7 +89,7 @@ This project is designed for easy deployment to Cloudflare Pages.
 
     Alternatively, deploy directly from your GitHub repository:
 
-    [cloudflarebutton]
+    [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/bedigisure/ai-design-agent)
 
 ## 📂 Project Structure
 
