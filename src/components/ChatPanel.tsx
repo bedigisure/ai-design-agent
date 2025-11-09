@@ -6,6 +6,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Bot, User, Send, Loader2, Menu, Brush } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { Badge } from '@/components/ui/badge';
 export function ChatPanel() {
   const messages = useAppStore(s => s.messages);
   const streamingMessage = useAppStore(s => s.streamingMessage);
@@ -76,6 +77,12 @@ export function ChatPanel() {
                   )}
                 >
                   <p className="whitespace-pre-wrap">{msg.content}</p>
+                  {msg.imageUrl && (
+                    <Badge variant="secondary" className="mt-3 inline-flex items-center gap-1.5">
+                      <Brush className="h-3 w-3" />
+                      Visual Generated
+                    </Badge>
+                  )}
                 </div>
                 {msg.role === 'user' && (
                   <div className="w-10 h-10 rounded-2xl bg-secondary/20 flex items-center justify-center flex-shrink-0">

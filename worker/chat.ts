@@ -29,6 +29,7 @@ export class ChatHandler {
   ): Promise<{
     content: string;
     toolCalls?: ToolCall[];
+    imageUrl?: string;
   }> {
     const messages = this.buildConversationMessages(message, conversationHistory);
     const toolDefinitions = await getToolDefinitions();
@@ -102,8 +103,12 @@ export class ChatHandler {
     }
     if (accumulatedToolCalls.length > 0) {
       const executedTools = await this.executeToolCalls(accumulatedToolCalls);
+      const imageToolCall = executedTools.find(t => t.name === 'generate_image');
+      const imageUrl = imageToolCall && 'base64' in (imageToolCall.result || {})
+        ? `data:image/png;base64,${(imageToolCall.result as { base64: string }).base64}`
+        : undefined;
       const finalResponse = await this.generateToolResponse(message, conversationHistory, accumulatedToolCalls, executedTools);
-      return { content: finalResponse, toolCalls: executedTools };
+      return { content: finalResponse, toolCalls: executedTools, imageUrl };
     }
     return { content: fullContent };
   }
@@ -122,13 +127,17 @@ export class ChatHandler {
       };
     }
     const toolCalls = await this.executeToolCalls(responseMessage.tool_calls as ChatCompletionMessageFunctionToolCall[]);
+    const imageToolCall = toolCalls.find(t => t.name === 'generate_image');
+    const imageUrl = imageToolCall && 'base64' in (imageToolCall.result || {})
+      ? `data:image/png;base64,${(imageToolCall.result as { base64: string }).base64}`
+      : undefined;
     const finalResponse = await this.generateToolResponse(
       message,
       conversationHistory,
       responseMessage.tool_calls,
       toolCalls
     );
-    return { content: finalResponse, toolCalls };
+    return { content: finalResponse, toolCalls, imageUrl };
   }
   /**
    * Execute all tool calls from OpenAI response
