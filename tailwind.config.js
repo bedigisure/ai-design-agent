@@ -14,10 +14,8 @@ export default {
   				'sans-serif'
   			],
   			display: [
-  				'Cal Sans',
-  				'Inter',
-  				'system-ui',
-  				'sans-serif'
+  				'Fredericka the Great',
+  				'cursive'
   			],
   			mono: [
   				'JetBrains Mono',
@@ -101,6 +99,14 @@ export default {
   				DEFAULT: 'hsl(var(--primary))',
   				foreground: 'hsl(var(--primary-foreground))'
   			},
+            secondary: {
+                DEFAULT: "hsl(var(--secondary))",
+                foreground: "hsl(var(--secondary-foreground))",
+            },
+            accent: {
+                DEFAULT: "hsl(var(--accent))",
+                foreground: "hsl(var(--accent-foreground))",
+            },
   			border: 'hsl(var(--border))',
   			ring: 'hsl(var(--ring))',
   			card: {
@@ -110,14 +116,6 @@ export default {
   			popover: {
   				DEFAULT: 'hsl(var(--popover))',
   				foreground: 'hsl(var(--popover-foreground))'
-  			},
-  			secondary: {
-  				DEFAULT: 'hsl(var(--secondary))',
-  				foreground: 'hsl(var(--secondary-foreground))'
-  			},
-  			accent: {
-  				DEFAULT: 'hsl(var(--accent))',
-  				foreground: 'hsl(var(--accent-foreground))'
   			},
   			destructive: {
   				DEFAULT: 'hsl(var(--destructive))',
